@@ -1,4 +1,4 @@
-![color4bg.js](https://color4bg.com/static/images/github/01-logo.jpg)
+![color4bg.js](https://rs.magicface.co/color4bg/github/header.jpg)
 
 
 
@@ -9,7 +9,7 @@ Super easily generate dynamic, abstract, and visually stunning background images
 ## Demo
 Please visit: [color4bg.com](https://www.color4bg.com)
 
-![color4bg.js](https://color4bg.com/static/images/meta-og-image.jpg)
+![color4bg.js](https://rs.magicface.co/color4bg/github/screencap.webp)
 
 
 ## 🚀 Features
