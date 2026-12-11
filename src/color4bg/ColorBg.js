@@ -229,11 +229,18 @@ export class ColorBg {
 
 		this._raf = requestAnimationFrame(this._update)
 
-		if (this.loop && this._shouldAdvance(now)) {
+		const advanced = this.loop && this._shouldAdvance(now)
+		if (advanced) {
 			this.frame++
 			this._animate()
 		}
 
+		this._render(advanced)
+		// stats.update()
+	}
+
+	// advanced：这一次绘制是否推进了动画帧
+	_render(advanced) {
 		this.gl.clearColor(0.0, 0.0, 0.0, 1)
 		this.renderer.render({ scene: this.scene, camera: this.camera })
 
@@ -241,8 +248,6 @@ export class ColorBg {
 			this.gl.clearColor(0.0, 0.0, 0.0, 1)
 			this.renderer.render({ scene: this.rttPlane, camera: this.rttCamera, target: this.rtt })
 		}
-
-		// stats.update()
 	}
 
 	// 是否到了推进下一帧的时间。每次最多推进一帧，frame 始终逐一递增，不会跳帧

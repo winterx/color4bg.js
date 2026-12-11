@@ -1,4 +1,4 @@
-import seedrandom from './SeedRandom.js';
+import seedrandom from '../../../ogl/src/utils/SeedRandom.js';
 
 export class Distribution {
     constructor(W, H, seed) {
