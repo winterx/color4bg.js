@@ -13,7 +13,14 @@ const angle = (frame) => ((frame % LOOP_FRAMES) / LOOP_FRAMES) * TWO_PI
  */
 export function loopAngle(frame, cycles = 1) {
 	if (cycles >= 1) return angle(frame) * Math.round(cycles)
-	return (cycles * Math.PI * (1 - Math.cos(angle(frame)))) / 2
+	return loopSwing(frame, cycles * Math.PI)
+}
+
+/**
+ * 来回摆动的时间：从 0 走到 distance，再原路退回 0
+ */
+export function loopSwing(frame, distance) {
+	return (distance * (1 - Math.cos(angle(frame)))) / 2
 }
 
 /**

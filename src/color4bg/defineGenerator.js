@@ -50,7 +50,8 @@ import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain }
  *
  * 让动画首尾相接（循环长度见 loop.js）：
  *   周期运动  sin(u_time)。需要改变快慢时，time 用 loopAngle(frame, 圈数)
- *   噪声      noise(p + u_loop * 速度)，不要直接用 u_time，否则循环时会跳变
+ *   噪声      noise(p + u_loop * 速度)，绕一圈回到起点。不要直接用 u_time，否则循环时会跳变
+ *   其他      time 用 loopSwing(frame, 距离)，走过去再原路退回
  *
  * 参数 params：{ 名称: { default, min, max, step, label, uniform, fixed, hidden } }
  *   uniform   对应的 uniform 名，或 (值) => uniforms。不写则自己用 bg.options.名称 读取

@@ -2,12 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+- `color4bg/manifest` lists every background with its class name, number of colors and adjustable params, without loading any WebGL code.
+
 ### Changed
+- All animations now loop seamlessly every 628 frames. The first frame is unchanged, but `AmbientLightBg`, `BlurDotBg`, `BlurGradientBg`, `ChaosWavesBg`, `CurveGradientBg`, `GridArrayBg`, `StepGradientBg`, `SwirlingCurvesBg` and `TrianglesMosaicBg` move differently.
 - Backgrounds are now written with `defineGenerator`, one folder per background in `src/color4bg/generators`. Class names and the public API are unchanged.
 - Values passed in the `options` constructor parameter now take effect for every background. Previously only `AbstractShapeBg` read them.
 
 ### Fixed
 - `ChaosWavesBg` and `SwirlingCurvesBg` now render the same image for a seed whether it is set when creating the background or through `reset()`.
+- `AbstractShapeBg` no longer shows black edges in small containers.
 
 ## [0.1.2] - Unreleased
 

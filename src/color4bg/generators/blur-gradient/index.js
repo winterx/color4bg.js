@@ -1,5 +1,5 @@
 import { defineGenerator } from "../../defineGenerator.js"
-import { loopAngle } from "../../loop.js"
+import { loopSwing } from "../../loop.js"
 import fragment from "./fragment.js"
 
 export const BlurGradientBg = /* @__PURE__ */ defineGenerator({
@@ -21,5 +21,5 @@ export const BlurGradientBg = /* @__PURE__ */ defineGenerator({
 	}),
 
 	// 噪声的采样位置来回移动
-	time: ({ frame }) => loopAngle(frame, 0.5) * (20 / Math.PI),
+	time: ({ frame }) => loopSwing(frame, 10),
 })

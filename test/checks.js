@@ -45,12 +45,17 @@ const checks = {
 		if (!info.loop) return
 
 		const bg = await create(Class)
-		const seam = () => difference(shotAt(bg, 0), shotAt(bg, LOOP_FRAMES))
 		const problems = []
 
 		const test = (name) => {
-			const value = seam()
-			if (value > SAME) problems.push(`${name} (${value.toFixed(1)})`)
+			const first = shotAt(bg, 0)
+			const last = shotAt(bg, LOOP_FRAMES)
+			if (difference(first, last) > SAME) return problems.push(name)
+
+			// 最后一帧到第一帧的变化，应该和之前一帧的变化差不多，否则会跳一下
+			const before = shotAt(bg, LOOP_FRAMES - 2)
+			const after = shotAt(bg, LOOP_FRAMES - 1)
+			if (difference(after, last) > difference(before, after) * 2 + SAME) problems.push(name)
 		}
 
 		test("default")
@@ -63,7 +68,7 @@ const checks = {
 		}
 		remove(bg)
 
-		if (problems.length) return `frame ${LOOP_FRAMES} differs from frame 0: ${problems.join(", ")}`
+		if (problems.length) return `jumps between the last frame and the first: ${problems.join(", ")}`
 	},
 
 	// 同一个种子画面一样，不同种子画面不同
@@ -214,11 +219,16 @@ async function withFresh(Class, frame) {
 	return image
 }
 
+// 预览图，画不出来时返回空
 async function preview(Class) {
-	const bg = await create(Class, {}, createBox(960, 540))
-	const image = bg.gl.canvas.toDataURL("image/png")
-	remove(bg)
-	return image
+	try {
+		const bg = await create(Class, {}, createBox(960, 540))
+		const image = bg.gl.canvas.toDataURL("image/png")
+		remove(bg)
+		return image
+	} catch {
+		return null
+	}
 }
 
 export async function checkAll({ only, report }) {
@@ -235,11 +245,14 @@ export async function checkAll({ only, report }) {
 			try {
 				problem = await check({ Class, info })
 			} catch (error) {
-				problem = error.stack
+				problem = error.message
 			}
 			if (problem) problems.push(`${name}: ${problem}`)
-			for (const message of new Set(messages)) problems.push(`${name}: console: ${message}`)
+			for (const message of new Set(messages)) problems.push(`${name}: console: ${message.split("\n")[0]}`)
 			document.body.replaceChildren()
+
+			// 编译不过，后面的检查都没有意义
+			if (name === "compile" && problems.length) break
 		}
 
 		const known = problems.filter((problem) => KNOWN[info.id]?.includes(problem))

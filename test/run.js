@@ -7,7 +7,12 @@ import { ROOT, loadGenerators } from "../scripts/generators.js"
 import { runInBrowser } from "./browser.js"
 
 const only = process.argv.slice(2)
-const known = (await loadGenerators()).map(({ id }) => id)
+const known = await loadGenerators()
+	.then((list) => list.map(({ id }) => id))
+	.catch((error) => {
+		console.error(error.message)
+		process.exit(1)
+	})
 const unknown = only.filter((id) => !known.includes(id))
 if (unknown.length) {
 	console.error(`Unknown: ${unknown.join(", ")}. Available: ${known.join(", ")}`)
@@ -30,7 +35,7 @@ const { failures } = await runInBrowser({
 		console.log(`${problems.length ? "FAIL" : "ok  "}  ${id}`)
 		problems.forEach((problem) => console.log(`        ${problem}`))
 		known.forEach((problem) => console.log(`        known: ${problem}`))
-		fs.writeFileSync(path.join(previews, `${id}.png`), Buffer.from(preview.split(",")[1], "base64"))
+		if (preview) fs.writeFileSync(path.join(previews, `${id}.png`), Buffer.from(preview.split(",")[1], "base64"))
 	},
 })
 

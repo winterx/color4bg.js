@@ -1,7 +1,6 @@
 import { curl, blendColor } from "../../glsl.js"
 
 export default /* glsl */ `
-	uniform float u_speed;
 	uniform float u_st_scale;
 	uniform float u_curl_scale;
 	uniform float u_brightness;
@@ -14,8 +13,7 @@ export default /* glsl */ `
 		vec2 pixel = 1.0/u_resolution.xy;
 		vec2 st = gl_FragCoord.xy * pixel;
 
-		vec2 move = u_loop * u_speed;
-		vec3 d3 = curl( vec3( st * u_st_scale + vec2( move.x, 0.0 ), move.y ) ) * u_curl_scale + 0.5;
+		vec3 d3 = curl( vec3( st * u_st_scale, u_time ) ) * u_curl_scale + 0.5;
 
 		vec4 color_0 = vec4( u_color_0, d3.r * u_brightness );
 		vec4 color_1 = vec4( u_color_1, d3.g * u_brightness );
