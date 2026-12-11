@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Backgrounds are now written with `defineGenerator`, one folder per background in `src/color4bg/generators`. Class names and the public API are unchanged.
+- Values passed in the `options` constructor parameter now take effect for every background. Previously only `AbstractShapeBg` read them.
+
+### Fixed
+- `ChaosWavesBg` and `SwirlingCurvesBg` now render the same image for a seed whether it is set when creating the background or through `reset()`.
+
 ## [0.1.2] - Unreleased
 
 ### Fixed

@@ -3,11 +3,11 @@ import commonjs from "@rollup/plugin-commonjs"
 import babel from "@rollup/plugin-babel"
 import terser from "@rollup/plugin-terser"
 
-const component = process.env.COMPONENT; // 从环境变量中获取组件名称
-const name = toCamelCase(component)
+const id = process.env.GENERATOR // 生成器的文件夹名，如 curve-gradient
+const name = toPascalCase(id) + "Bg"
 
 export default {
-	input: `./src/color4bg/AbstractBackground/${name}.js`,
+	input: `./src/color4bg/generators/${id}/index.js`,
 	output: [
 		{
 			file: `./build/jsm/${name}.module.js`, // 打包后的文件位置和名称
@@ -59,7 +59,7 @@ export default {
 	]
 }
 
-function toCamelCase(str) {
+function toPascalCase(str) {
     // 将字符串分割成数组，使用连字符('-')作为分割符
     const words = str.split('-');
 

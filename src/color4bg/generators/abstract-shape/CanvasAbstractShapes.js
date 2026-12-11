@@ -1,4 +1,4 @@
-import { Vec2 } from '../math/Vec2.js';
+import { Vec2 } from '../../../ogl/src/math/Vec2.js';
 
 let Anchor = function (x, y) {
     this.x = x || 0;

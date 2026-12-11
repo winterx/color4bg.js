@@ -27,11 +27,14 @@ import { ColorBg } from "./ColorBg.js"
  *   fragment  fragment shader
  *   size      先画到多大的贴图上，再拉伸到屏幕。数字，或 (bg) => [宽, 高]。不写则直接画到屏幕
  *   grain     颗粒强度，写了 size 才有效，默认 0
+ *   vertex    自定义 vertex shader，不写 size 才有效
+ *   geometry  (bg) => Geometry，自定义形状，默认是铺满画布的平面，不写 size 才有效
  *
  * 多 pass 专有：
  *   passes    { 名称: { fragment, size, feedback, float } }，结果贴图是 t_名称
  *               feedback: true 可以用 t_prev 读取自己上一帧的结果，
  *                         u_step 是从启动或 reset 算起的步数，为 0 时应写入初始状态
+ *               steps: 8       配合 feedback，每帧演化多少步，默认 1
  *               float: true    使用半精度浮点贴图，设备不支持时自动退回 8 位
  *   output    { fragment, vertex, geometry: (bg) => Geometry }。不写则把最后一个 pass 加颗粒画到屏幕
  *
@@ -83,7 +86,7 @@ export function defineGenerator(definition) {
 			return this.originH
 		}
 
-		_initRtt() {
+		_init() {
 			this._setColors()
 			this._setUniforms(typeof def.uniforms === "function" ? def.uniforms(this) : def.uniforms)
 
@@ -97,7 +100,7 @@ export function defineGenerator(definition) {
 			}
 		}
 
-		_make() {
+		_build() {
 			this._passes.forEach((pass) => (pass.step.value = 0))
 			if (def.seed) this._setUniforms(def.seed(this))
 			def.setup(this)
@@ -110,7 +113,7 @@ export function defineGenerator(definition) {
 			return new Program(this.gl, { vertex, fragment, uniforms })
 		}
 
-		_createPass(name, { fragment, vertex, size, feedback, float }) {
+		_createPass(name, { fragment, vertex, size, feedback, steps = 1, float }) {
 			const resolved = typeof size === "function" ? size(this) : size
 			const [width, height] = Array.isArray(resolved) ? resolved : [resolved, resolved]
 
@@ -121,26 +124,30 @@ export function defineGenerator(definition) {
 			const program = this._createProgram({ vertex, fragment }, [width, height], feedback ? { t_prev: prev, u_step: step } : {})
 
 			const texture = (this.uniforms["t_" + name] = { value: targets[0].texture })
-			return { targets, prev, step, texture, feedback, mesh: new Mesh(this.gl, { geometry: this._passPlane, program }) }
+			return { targets, prev, step, texture, feedback, steps, mesh: new Mesh(this.gl, { geometry: this._passPlane, program }) }
 		}
 
 		_render(advanced) {
 			super._render(advanced)
 
 			this._passes.forEach((pass) => {
-				if (pass.feedback) {
-					// 有上一帧状态的 pass，暂停时不能继续演化
-					if (!advanced && pass.step.value > 0) return
-					pass.prev.value = pass.targets[0].texture
-					pass.targets.reverse()
-				}
-
-				const target = pass.targets[0]
-				this.gl.clearColor(0.0, 0.0, 0.0, 1)
-				this.renderer.render({ scene: pass.mesh, camera: this._passCamera, target })
-				pass.texture.value = target.texture
-				pass.step.value++
+				// 有上一帧状态的 pass，暂停时不能继续演化
+				if (pass.feedback && !advanced && pass.step.value > 0) return
+				for (let i = 0; i < pass.steps; i++) this._renderPass(pass)
 			})
+		}
+
+		_renderPass(pass) {
+			if (pass.feedback) {
+				pass.prev.value = pass.targets[0].texture
+				pass.targets.reverse()
+			}
+
+			const target = pass.targets[0]
+			this.gl.clearColor(0.0, 0.0, 0.0, 1)
+			this.renderer.render({ scene: pass.mesh, camera: this._passCamera, target })
+			pass.texture.value = target.texture
+			pass.step.value++
 		}
 
 		_animate() {
@@ -199,7 +206,7 @@ function normalize(definition) {
 	if (def.fragment && def.size) {
 		def.passes = { main: { fragment: def.fragment, size: def.size } }
 	} else if (def.fragment) {
-		def.output = { fragment: def.fragment, vertex: def.vertex }
+		def.output = { fragment: def.fragment, vertex: def.vertex, geometry: def.geometry }
 	}
 
 	if (!def.output) {

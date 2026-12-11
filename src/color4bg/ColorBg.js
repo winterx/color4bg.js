@@ -66,8 +66,6 @@ export class ColorBg {
 		this.camera = new Camera(this.gl, { near: 0.1, far: 10001, left: -this.canvasW / 2, right: this.canvasW / 2, bottom: -this.canvasH / 2, top: this.canvasH / 2, zoom: 1 })
 		this.camera.position.z = 8000
 
-		this.isRenderTarget = false
-
 		this.scene = new Transform()
 
 		// RESIZE
@@ -108,25 +106,14 @@ export class ColorBg {
 			return
 		}
 
-		this._size()
-		this._initRtt()
-		this._resetSeed()
-		this._makeMaterial()
-		this._make()
+		this._init()
+		this._build()
 
 		this._raf = requestAnimationFrame(this._update)
 	}
 
 	_deferStart() {
 		this._pendingStart = true
-
-		// 启动前各生成器的 uniform 还不存在，先记下 update 调用，启动后再执行
-		const updates = []
-		this.update = (option, val) => updates.push([option, val])
-		this._flushUpdates = () => {
-			delete this.update
-			updates.forEach(([option, val]) => this.update(option, val))
-		}
 
 		console.warn("[color4bg] The container has no width or height. The background will start once it has a size. Set a height on the container if it should be visible now.")
 
@@ -176,7 +163,6 @@ export class ColorBg {
 			this._updateCamera()
 			this._pendingStart = false
 			this.start()
-			this._flushUpdates()
 			return
 		}
 
@@ -217,11 +203,9 @@ export class ColorBg {
 
 		// 场景会按当前画布尺寸重新生成，所以基准尺寸也要同步
 		this._syncOriginSize()
-		this._size()
 		this._updateCamera()
 
-		this._resetSeed()
-		this._make()
+		this._build()
 	}
 
 	_update = (now) => {
@@ -243,11 +227,6 @@ export class ColorBg {
 	_render(advanced) {
 		this.gl.clearColor(0.0, 0.0, 0.0, 1)
 		this.renderer.render({ scene: this.scene, camera: this.camera })
-
-		if (this.isRenderTarget) {
-			this.gl.clearColor(0.0, 0.0, 0.0, 1)
-			this.renderer.render({ scene: this.rttPlane, camera: this.rttCamera, target: this.rtt })
-		}
 	}
 
 	// 是否到了推进下一帧的时间。每次最多推进一帧，frame 始终逐一递增，不会跳帧
@@ -275,13 +254,11 @@ export class ColorBg {
 		}
 	}
 
-	_size() {}
-	_initRtt() {}
-	_resetSeed() {}
-	_makeMaterial() {}
-	_make() {}
-	_animate() {}
-	_resetColors() {}
+	// 由 defineGenerator 实现
+	_init() {} // 启动时执行一次
+	_build() {} // 搭建场景，启动和 reset 时执行
+	_animate() {} // 每推进一帧动画时执行
+	_resetColors() {} // 颜色变化时执行
 
 	update(option, val) {}
 
