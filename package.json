@@ -39,6 +39,8 @@
   ],
   "license": "MIT",
   "scripts": {
+    "test": "node test/run.js",
+    "compare": "node test/compare.js",
     "generate": "node scripts/generate.js",
     "build": "npm run generate && node build-all.js",
     "build:all": "npm run build"

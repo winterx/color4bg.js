@@ -150,3 +150,6 @@ GitHub.sublime-settings
 # Dependency directories
 node_modules/
 jspm_packages/
+
+# npm test 生成的预览图
+test/previews/

@@ -20,8 +20,11 @@ export const AbstractShapeBg = /* @__PURE__ */ defineGenerator({
 	vertex,
 	fragment,
 
-	// 比画布大一点，波动时才不会露出边缘
-	geometry: ({ gl, width, height }) => new Plane(gl, { width: width * 1.06, height: height * 1.06, widthSegments: 99, heightSegments: 99 }),
+	// 比画布大一点，波动时才不会露出边缘。画布较小时至少多出 20 像素，即 wavy 的最大值
+	geometry({ gl, width, height }) {
+		const margin = (size) => Math.max(size * 0.06, 20 * 2)
+		return new Plane(gl, { width: width + margin(width), height: height + margin(height), widthSegments: 99, heightSegments: 99 })
+	},
 
 	params: {
 		noise: { min: 0, max: 0.5, step: 0.01, default: 0.05, uniform: "u_noise" },
