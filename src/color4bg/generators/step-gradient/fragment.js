@@ -72,8 +72,8 @@ export default /* glsl */ `
 		// fake random
 		float alpha;
 		alpha  = cos(u_time * 1.000 + distance(vUv, vec2(0.0, 0.0)) * 8.0) * 0.5 + 0.5;
-		alpha += cos(u_time * 0.666 + distance(vUv, vec2(1.0, 0.0)) * 8.0) * 0.5 + 0.5;
-		alpha += cos(u_time * 0.777 + distance(vUv, vec2(0.5, 1.3)) * 8.0) * 0.5 + 0.5;
+		alpha += cos(u_time * 0.5 + distance(vUv, vec2(1.0, 0.0)) * 8.0) * 0.5 + 0.5;
+		alpha += cos(u_time * 1.5 + distance(vUv, vec2(0.5, 1.3)) * 8.0) * 0.5 + 0.5;
 		alpha = floor(alpha * 5.0)/10.0;
 
 		d = box( vec2(mx, my), u_pos, u_size, u_radius, u_borderwidth, alpha );

@@ -26,13 +26,13 @@ export default /* glsl */ `
 
 		vec2 sst = uv * u_scale;
 
-		float d = -u_time * 0.5;
+		float d = -u_time;
 		float a = 0.0;
 		for (float i = 0.0; i < 8.0; ++i) {
 			a -= cos(i + d - a * sst.x);
 			d += sin(sst.y * i + a);
 		}
-		d += u_time * 0.5;
+		d += u_time;
 		vec3 col = vec3(cos(sst * vec2(d, a)) * 0.6 + 0.4, cos(a + d) * 0.5 + 0.5);
 		col = cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5);
 

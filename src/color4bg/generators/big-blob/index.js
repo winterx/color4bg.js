@@ -2,6 +2,7 @@ import { Plane, Mesh } from "../../../ogl/src/index.js"
 import { Sphere } from "../../../ogl/src/extras/Sphere.js"
 import { defineGenerator } from "../../defineGenerator.js"
 import { BlobMorph } from "./BlobMorph.js"
+import { loopAngle } from "../../loop.js"
 import { dyeFragment } from "../../glsl.js"
 import { backgroundFragment, blobVertex, blobFragment } from "./shaders.js"
 
@@ -51,5 +52,5 @@ export const BigBlobBg = /* @__PURE__ */ defineGenerator({
 		new Mesh(gl, { geometry: sphere, program: materials.blob }).setParent(scene)
 	},
 
-	time: ({ frame }) => frame / 50,
+	time: ({ frame }) => loopAngle(frame, 2),
 })

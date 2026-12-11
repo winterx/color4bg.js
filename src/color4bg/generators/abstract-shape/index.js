@@ -1,5 +1,6 @@
 import { Plane, Texture } from "../../../ogl/src/index.js"
 import { defineGenerator } from "../../defineGenerator.js"
+import { loopAngle } from "../../loop.js"
 import { CanvasAbstractShapes } from "./CanvasAbstractShapes.js"
 import { vertex, fragment } from "./shaders.js"
 
@@ -45,5 +46,5 @@ export const AbstractShapeBg = /* @__PURE__ */ defineGenerator({
 		uploadShapes(state)
 	},
 
-	time: ({ frame }) => frame / 50,
+	time: ({ frame }) => loopAngle(frame, 2),
 })

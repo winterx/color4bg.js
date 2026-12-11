@@ -1,6 +1,7 @@
 import { lut } from "../../glsl.js"
 
 export default /* glsl */ `
+	uniform float u_speed;
 	uniform float u_random;
 
 	float rand(vec2 n) {
@@ -23,13 +24,14 @@ export default /* glsl */ `
 	float fbm( vec2 p )
 	{
 		float f = 0.0;
+		vec2 move = u_loop * u_speed;
 
 		f += 0.500000*noise( p + 0.  ); p = mtx * p * 2.02;
-		f += 0.031250*noise( p + u_time ); p = mtx * p * 2.01;
-		f += 0.250000*noise( p + u_time); p = mtx * p * (1.03 + u_random);
+		f += 0.031250*noise( p + move ); p = mtx * p * 2.01;
+		f += 0.250000*noise( p + move ); p = mtx * p * (1.03 + u_random);
 		f += 0.125000*noise( p ); p = mtx * p * 2.01;
-		f += 0.062500*noise( p + u_time); p = mtx * p * 2.04;
-		f += 0.015625*noise( p + sin(u_time) );
+		f += 0.062500*noise( p + move ); p = mtx * p * 2.04;
+		f += 0.015625*noise( p + sin(move) );
 
 		return f/0.96875;
 	}

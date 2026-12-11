@@ -1,5 +1,6 @@
 import { Plane, Program, Mesh, RenderTarget, Camera, Color } from "../ogl/src/index.js"
 import { ColorBg } from "./ColorBg.js"
+import { loopAngle, loopPath } from "./loop.js"
 import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain } from "./glsl.js"
 
 /**
@@ -18,7 +19,8 @@ import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain }
  *   params    可调参数，见下方
  *   uniforms  启动时计算一次的 uniform。对象，或 (bg) => 对象
  *   seed      (bg) => uniforms。启动和 reset 时调用，用 bg.rng() 取随机数
- *   time      (bg) => u_time 的值，默认 frame / 100
+ *   time      (bg) => u_time 的值，默认每个循环转一圈，即 loopAngle(frame)
+ *   loop      false 表示动画无法首尾相接，如带 feedback 的 pass。默认 true
  *   frame     (bg) => uniforms。动画每推进一帧时调用，返回值可省略
  *   recolor   (bg) => void。颜色变化时调用，u_color_N 不需要自己更新
  *   resize    (bg) => void。画布尺寸变化时调用
@@ -42,6 +44,10 @@ import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain }
  * 自由模式专有：
  *   materials { 名称: { fragment, vertex } }，在 setup 里用 bg.materials.名称
  *   setup     (bg) => void。启动和 reset 时调用，调用前场景已清空
+ *
+ * 让动画首尾相接（循环长度见 loop.js）：
+ *   周期运动  sin(u_time)。需要改变快慢时，time 用 loopAngle(frame, 圈数)
+ *   噪声      noise(p + u_loop * 速度)，不要直接用 u_time，否则循环时会跳变
  *
  * 参数 params：{ 名称: { default, min, max, step, uniform, fixed } }
  *   uniform   对应的 uniform 名，或 (值) => uniforms。不写则自己用 bg.options.名称 读取
@@ -70,7 +76,7 @@ export function defineGenerator(definition) {
 			this.state = {}
 			this.materials = {}
 			// 所有 shader 共用的 uniform，改一处全部生效
-			this.uniforms = { u_time: { value: 0 } }
+			this.uniforms = { u_time: { value: 0 }, u_loop: { value: [0, 0] } }
 
 			this.options = {}
 			for (const [key, param] of Object.entries(def.params)) {
@@ -160,6 +166,7 @@ export function defineGenerator(definition) {
 
 		_animate() {
 			this.uniforms.u_time.value = def.time(this)
+			this.uniforms.u_loop.value = loopPath(this.frame)
 			if (def.frame) this._setUniforms(def.frame(this))
 		}
 
@@ -207,7 +214,7 @@ export function defineGenerator(definition) {
 
 // 把三档写法统一成同一种结构：passes（画到贴图）+ materials + setup（搭建场景）
 function normalize(definition) {
-	const def = { colors: 6, params: {}, passes: {}, materials: {}, time: ({ frame }) => frame / 100, ...definition }
+	const def = { colors: 6, params: {}, passes: {}, materials: {}, time: ({ frame }) => loopAngle(frame), ...definition }
 
 	if (def.setup) return def
 

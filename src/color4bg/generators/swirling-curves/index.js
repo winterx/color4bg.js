@@ -10,7 +10,7 @@ export const SwirlingCurvesBg = /* @__PURE__ */ defineGenerator({
 	grain: 0.1,
 
 	params: {
-		speed: { min: 0.1, max: 5, step: 0.01, default: 1 },
+		speed: { min: 0.1, max: 5, step: 0.01, default: 1, uniform: (v) => ({ u_speed: (v * Math.SQRT2) / 5 }) },
 		density: { min: 100, max: 2000, step: 100, default: 1500, uniform: "u_density" },
 		scale: { min: 0.1, max: 50, step: 0.1, default: 8, uniform: "u_scale" },
 	},
@@ -19,6 +19,4 @@ export const SwirlingCurvesBg = /* @__PURE__ */ defineGenerator({
 		rng() // 丢弃第一个随机数，否则已发布背景的画面会变
 		return { u_random: rng() }
 	},
-
-	time: ({ frame, options }) => frame * options.speed,
 })

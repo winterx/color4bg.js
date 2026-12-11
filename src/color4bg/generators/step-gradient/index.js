@@ -1,4 +1,5 @@
 import { defineGenerator } from "../../defineGenerator.js"
+import { loopAngle } from "../../loop.js"
 import fragment from "./fragment.js"
 
 export const StepGradientBg = /* @__PURE__ */ defineGenerator({
@@ -22,5 +23,5 @@ export const StepGradientBg = /* @__PURE__ */ defineGenerator({
 		u_y_num: Math.floor(height / 100),
 	}),
 
-	time: ({ frame }) => frame / 50,
+	time: ({ frame }) => loopAngle(frame, 2),
 })

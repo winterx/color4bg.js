@@ -1,4 +1,5 @@
 import { defineGenerator } from "../../defineGenerator.js"
+import { loopAngle } from "../../loop.js"
 import fragment from "./fragment.js"
 
 export const CurveGradientBg = /* @__PURE__ */ defineGenerator({
@@ -14,5 +15,5 @@ export const CurveGradientBg = /* @__PURE__ */ defineGenerator({
 		scale: { min: 0.01, max: 4, step: 0.01, default: 1, uniform: "u_scale" },
 	},
 
-	time: ({ frame, options }) => (frame * options.speed) / 100,
+	time: ({ frame, options }) => loopAngle(frame, options.speed / 2),
 })

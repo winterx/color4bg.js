@@ -2,6 +2,7 @@ import { lut } from "../../glsl.js"
 
 export default /* glsl */ `
 	uniform float u_scale;
+	uniform float u_speed;
 	uniform float u_random;
 	uniform float u_density;
 
@@ -71,7 +72,7 @@ export default /* glsl */ `
 
 		n = fbm6_2( 4.0 * o );
 
-		vec2 p = q + 2.0*n + u_time / 500.;
+		vec2 p = q + 2.0*n + u_loop * u_speed;
 
 		float f = 0.5 + 0.5*fbm4( 2.0*p );
 

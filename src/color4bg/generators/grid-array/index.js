@@ -24,12 +24,10 @@ export const GridArrayBg = /* @__PURE__ */ defineGenerator({
 		borderwidth: { min: 0.01, max: 0.1, step: 0.01, default: 0.01, uniform: "u_borderwidth" },
 		rotateCanvas: { min: 0, max: 360, step: 1, default: 0, uniform: "u_rotateCanvas" },
 		rotateUnit: { min: 0, max: 360, step: 1, default: 0, uniform: "u_rotateUnit" },
-		speed: { min: 1, max: 10, step: 1, default: 5 },
+		speed: { min: 1, max: 10, step: 1, default: 5, uniform: (v) => ({ u_cycles: 100 / (111 - 11 * v) }) },
 	},
 
 	uniforms: ({ height }) => ({ u_resolution: [height * 2, height * 2] }),
 
 	seed: ({ seed }) => ({ u_seed: seed }),
-
-	time: ({ frame, options }) => frame / (111 - 11 * options.speed),
 })

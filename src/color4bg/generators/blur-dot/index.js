@@ -1,4 +1,5 @@
 import { defineGenerator } from "../../defineGenerator.js"
+import { loopAngle } from "../../loop.js"
 import fragment from "./fragment.js"
 
 export const BlurDotBg = /* @__PURE__ */ defineGenerator({
@@ -41,20 +42,21 @@ export const BlurDotBg = /* @__PURE__ */ defineGenerator({
 	frame({ width, height, frame, state }) {
 		const x = width / height / 2
 		const y = 1 / 2
-		const [t0, t1, t2, t3] = state.offsets.map((offset) => frame + offset)
+		const t = loopAngle(frame)
+		const [a, b, c, d] = state.offsets
 
 		return {
-			u_p0x: Math.cos(t0 / 150) * x,
-			u_p0y: Math.sin(t0 / 300) * y,
+			u_p0x: Math.cos(t + a / 150) * x,
+			u_p0y: Math.sin(t + a / 300) * y,
 
-			u_p1x: Math.sin(t1 / 300) * x,
-			u_p1y: Math.cos(t1 / 200) * y,
+			u_p1x: Math.sin(t + b / 300) * x,
+			u_p1y: Math.cos(t + b / 200) * y,
 
-			u_p2x: Math.cos(t2 / 200) * x,
-			u_p2y: Math.cos(t2 / 300) * y,
+			u_p2x: Math.cos(t + c / 200) * x,
+			u_p2y: Math.cos(t + c / 300) * y,
 
-			u_p3x: Math.sin(t3 / 150) * x,
-			u_p3y: Math.sin(t3 / 200) * y,
+			u_p3x: Math.sin(t + d / 150) * x,
+			u_p3y: Math.sin(t + d / 200) * y,
 		}
 	},
 })

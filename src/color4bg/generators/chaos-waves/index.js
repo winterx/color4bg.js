@@ -10,7 +10,7 @@ export const ChaosWavesBg = /* @__PURE__ */ defineGenerator({
 	grain: 0.1,
 
 	params: {
-		speed: { min: 1, max: 20, step: 1, default: 1 },
+		speed: { min: 1, max: 20, step: 1, default: 1, uniform: (v) => ({ u_speed: (1900 * Math.SQRT2) / (9980 - 480 * v) }) },
 	},
 
 	uniforms: ({ width, height }) => ({ u_resolution: [width * 2, height * 2] }),
@@ -19,6 +19,4 @@ export const ChaosWavesBg = /* @__PURE__ */ defineGenerator({
 		rng() // 丢弃第一个随机数，否则已发布背景的画面会变
 		return { u_random: rng() }
 	},
-
-	time: ({ frame, options }) => frame / ((9980 - 480 * options.speed) / 19),
 })

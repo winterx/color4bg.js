@@ -1,5 +1,6 @@
 export default /* glsl */ `
 	uniform float u_scale;
+	uniform float u_cycles;
 	uniform float u_seed;
 	uniform float u_w;
 	uniform float u_h;
@@ -88,7 +89,10 @@ export default /* glsl */ `
 		float rand_3 = 0.5 + 0.5 * sin( rand_base + rand_base ); // for filter
 		float threshold = clamp( floor( rand_3 * 10.0 - 8.7 ), 0.0, 1.0 ); // filter
 
-		float alpha = 0.5 + u_amplitude * cos( u_time + rand_base + 100. );
+		// 每个格子在一个循环里闪烁整数圈，首尾才能相接。各格子圈数不同，平均等于 u_cycles
+		float rand_cycles = fract( sin( rand_base * 12.9898 ) * 43758.5453 );
+		float cycles = floor( u_cycles ) + step( rand_cycles, fract( u_cycles ));
+		float alpha = 0.5 + u_amplitude * cos( u_time * cycles + rand_base + 100. );
 
 		vec3 colorpicked = pickColor(rand_2);
 		vec3 finalColor = box( rotate(vec2(mx, my), u_rotateUnit ), vec2(u_x, u_y), vec2(u_w, u_h), u_radius, u_borderwidth, vec4( colorpicked, alpha ), 1. );

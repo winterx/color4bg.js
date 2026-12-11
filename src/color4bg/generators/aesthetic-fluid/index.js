@@ -1,6 +1,7 @@
 import { Plane } from "../../../ogl/src/index.js"
 import { defineGenerator } from "../../defineGenerator.js"
 import { MorphSurfaceConvex } from "./MorphSurfaceConvex.js"
+import { loopAngle } from "../../loop.js"
 import { dyeFragment } from "../../glsl.js"
 import fragment from "./fragment.js"
 
@@ -54,5 +55,5 @@ export const AestheticFluidBg = /* @__PURE__ */ defineGenerator({
 		return dyes
 	},
 
-	time: ({ frame }) => frame / 50,
+	time: ({ frame }) => loopAngle(frame, 2),
 })

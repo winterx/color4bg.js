@@ -1,4 +1,5 @@
 import { defineGenerator } from "../../defineGenerator.js"
+import { loopAngle } from "../../loop.js"
 import { buildMosaic } from "./buildMosaic.js"
 import { vertex, fragment } from "./shaders.js"
 
@@ -15,5 +16,5 @@ export const TrianglesMosaicBg = /* @__PURE__ */ defineGenerator({
 		speed: { min: 1, max: 10, step: 1, default: 10 },
 	},
 
-	time: ({ frame, options }) => frame / ((4900 - 400 * options.speed) / 9),
+	time: ({ frame, options }) => loopAngle(frame, 900 / (4900 - 400 * options.speed)),
 })

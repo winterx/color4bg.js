@@ -1,6 +1,7 @@
 import { Plane, Mesh } from "../../../ogl/src/index.js"
 import { Box } from "../../../ogl/src/extras/Box.js"
 import { defineGenerator } from "../../defineGenerator.js"
+import { loopAngle } from "../../loop.js"
 import { Distribution } from "./Distribution.js"
 import { backgroundFragment, cubeVertex, cubeFragment } from "./shaders.js"
 
@@ -38,10 +39,11 @@ export const RandomCubesBg = /* @__PURE__ */ defineGenerator({
 	},
 
 	frame({ frame, state }) {
+		const angle = loopAngle(frame)
 		state.cubes.forEach(({ cube, x, y, z }, i) => {
-			cube.rotation.x = Math.sin((frame + i * 500) / 100) / 4 + x
-			cube.rotation.y = Math.sin((frame + i * 800) / 100) / 4 + y
-			cube.rotation.z = Math.sin((frame + i * 1200) / 100) / 4 + z
+			cube.rotation.x = Math.sin(angle + i * 5) / 4 + x
+			cube.rotation.y = Math.sin(angle + i * 8) / 4 + y
+			cube.rotation.z = Math.sin(angle + i * 12) / 4 + z
 		})
 	},
 })
