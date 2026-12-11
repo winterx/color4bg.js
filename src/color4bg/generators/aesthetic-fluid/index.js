@@ -37,7 +37,7 @@ export const AestheticFluidBg = /* @__PURE__ */ defineGenerator({
 	},
 
 	params: {
-		scale: { min: 0.01, max: 0.3, step: 0.01, default: 0.15, uniform: "u_magnitude" },
+		scale: { label: "Blur Scale", min: 0.01, max: 0.3, step: 0.01, default: 0.15, uniform: "u_magnitude" },
 		radius_inner: { default: 0.1, fixed: true },
 		radius_outer: { default: 0.3, fixed: true },
 	},

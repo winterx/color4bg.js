@@ -5,6 +5,8 @@ import fragment from "./fragment.js"
 export const StepGradientBg = /* @__PURE__ */ defineGenerator({
 	id: "step-gradient",
 	colors: 6,
+	draft: true,
+	seeded: false,
 
 	fragment,
 	size: ({ width, height }) => [width * 2, height * 2],

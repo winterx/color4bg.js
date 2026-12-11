@@ -2,9 +2,10 @@ import resolve from "@rollup/plugin-node-resolve"
 import commonjs from "@rollup/plugin-commonjs"
 import babel from "@rollup/plugin-babel"
 import terser from "@rollup/plugin-terser"
+import { classNameOf } from "./src/color4bg/naming.js"
 
 const id = process.env.GENERATOR // 生成器的文件夹名，如 curve-gradient
-const name = toPascalCase(id) + "Bg"
+const name = classNameOf(id)
 
 export default {
 	input: `./src/color4bg/generators/${id}/index.js`,
@@ -57,17 +58,4 @@ export default {
 			// }
 		})
 	]
-}
-
-function toPascalCase(str) {
-    // 将字符串分割成数组，使用连字符('-')作为分割符
-    const words = str.split('-');
-
-    // 将数组中的每个元素转换，使得每个单词的首字母大写，其余字母小写
-    const capitalizedWords = words.map(word => 
-        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-    );
-
-    // 将处理过的单词数组重新组合成一个字符串
-    return capitalizedWords.join('');
 }

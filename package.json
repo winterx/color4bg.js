@@ -12,10 +12,12 @@
     ".": {
       "import": "./index.js",
       "require": "./index.js"
-    }
+    },
+    "./manifest": "./manifest.js"
   },
   "files": [
     "index.js",
+    "manifest.js",
     "src/",
     "build/",
     "README.md",
@@ -37,9 +39,9 @@
   ],
   "license": "MIT",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node build-all.js",
-    "build:all": "node build-all.js"
+    "generate": "node scripts/generate.js",
+    "build": "npm run generate && node build-all.js",
+    "build:all": "npm run build"
   },
   "devDependencies": {
     "@babel/core": "^7.24.5",

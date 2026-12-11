@@ -11,7 +11,7 @@ import { TrianglesMosaicBg } from "../build/jsm/TrianglesMosaicBg.module.js"
 import { WavyWavesBg } from "../build/jsm/WavyWavesBg.module.js"
 import { GridArrayBg } from "../build/jsm/GridArrayBg.module.js"
 import { SwirlingCurvesBg } from "../build/jsm/SwirlingCurvesBg.module.js"
-import { StepGradientBg } from "../src/color4bg/AbstractBackground/StepGradientBg.js"
+import { StepGradientBg } from "../src/color4bg/generators/step-gradient/index.js"
 
 const Colors = {
 	pastel: ["#D1ADFF", "#98D69B", "#FAE390", "#FFACD8", "#7DD5FF", "#D1ADFF"], // pastel

@@ -1,5 +1,6 @@
 import { Plane, Program, Mesh, RenderTarget, Camera, Color } from "../ogl/src/index.js"
 import { ColorBg } from "./ColorBg.js"
+import { classNameOf } from "./naming.js"
 import { loopAngle, loopPath } from "./loop.js"
 import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain } from "./glsl.js"
 
@@ -20,6 +21,8 @@ import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain }
  *   uniforms  启动时计算一次的 uniform。对象，或 (bg) => 对象
  *   seed      (bg) => uniforms。启动和 reset 时调用，用 bg.rng() 取随机数
  *   time      (bg) => u_time 的值，默认每个循环转一圈，即 loopAngle(frame)
+ *   seeded    false 表示随机种子不影响画面。默认 true
+ *   draft     true 表示还没完成：可以从代码里引用，但不进清单，也不单独打包
  *   loop      false 表示动画无法首尾相接，如带 feedback 的 pass。默认 true
  *   frame     (bg) => uniforms。动画每推进一帧时调用，返回值可省略
  *   recolor   (bg) => void。颜色变化时调用，u_color_N 不需要自己更新
@@ -49,8 +52,10 @@ import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain }
  *   周期运动  sin(u_time)。需要改变快慢时，time 用 loopAngle(frame, 圈数)
  *   噪声      noise(p + u_loop * 速度)，不要直接用 u_time，否则循环时会跳变
  *
- * 参数 params：{ 名称: { default, min, max, step, uniform, fixed } }
+ * 参数 params：{ 名称: { default, min, max, step, label, uniform, fixed, hidden } }
  *   uniform   对应的 uniform 名，或 (值) => uniforms。不写则自己用 bg.options.名称 读取
+ *   label     界面上显示的名称，不写则由参数名得出
+ *   hidden    可以用 update 修改，但不显示在界面上
  *   fixed     只能在创建时通过构造参数传入，之后不能修改
  *
  * 钩子收到的 bg 就是背景实例，常用的有：
@@ -66,7 +71,7 @@ import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain }
 export function defineGenerator(definition) {
 	const def = normalize(definition)
 
-	return class extends ColorBg {
+	const Class = class extends ColorBg {
 		static definition = def
 
 		constructor(params = {}) {
@@ -210,6 +215,9 @@ export function defineGenerator(definition) {
 			super.destroy()
 		}
 	}
+
+	// 打包压缩后仍能看到原来的类名，便于排查问题
+	return Object.defineProperty(Class, "name", { value: classNameOf(def.id) })
 }
 
 // 把三档写法统一成同一种结构：passes（画到贴图）+ materials + setup（搭建场景）

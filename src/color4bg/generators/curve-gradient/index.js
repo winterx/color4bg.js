@@ -5,6 +5,7 @@ import fragment from "./fragment.js"
 export const CurveGradientBg = /* @__PURE__ */ defineGenerator({
 	id: "curve-gradient",
 	colors: 6,
+	seeded: false,
 
 	fragment,
 	size: 1024,

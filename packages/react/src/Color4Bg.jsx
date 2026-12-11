@@ -1,38 +1,5 @@
 import { useEffect, useRef } from 'react'
-import {
-	AbstractShapeBg,
-	AestheticFluidBg,
-	AmbientLightBg,
-	BigBlobBg,
-	BlurDotBg,
-	BlurGradientBg,
-	ChaosWavesBg,
-	CurveGradientBg,
-	GridArrayBg,
-	RandomCubesBg,
-	StepGradientBg,
-	SwirlingCurvesBg,
-	TrianglesMosaicBg,
-	WavyWavesBg
-} from 'color4bg'
-
-// 背景类型到背景类的映射表
-const BG_CLASS_MAP = {
-	'abstract-shape': AbstractShapeBg,
-	'aesthetic-fluid': AestheticFluidBg,
-	'ambient-light': AmbientLightBg,
-	'big-blob': BigBlobBg,
-	'blur-dot': BlurDotBg,
-	'blur-gradient': BlurGradientBg,
-	'chaos-waves': ChaosWavesBg,
-	'curve-gradient': CurveGradientBg,
-	'grid-array': GridArrayBg,
-	'random-cubes': RandomCubesBg,
-	'step-gradient': StepGradientBg,
-	'swirling-curves': SwirlingCurvesBg,
-	'triangles-mosaic': TrianglesMosaicBg,
-	'wavy-waves': WavyWavesBg
-}
+import { BG_CLASS_MAP } from './generators.js'
 
 /**
  * Color4Bg React 组件
