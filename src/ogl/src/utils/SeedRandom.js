@@ -24,7 +24,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
 // 修改说明：原版通过 CommonJS / AMD / Math.seedrandom 三种方式导出。
-// 在 webpack 等打包环境下会进入前两个分支，导致 Math.seedrandom 没有被挂载，
+// 在部分打包或模块加载环境下会进入前两个分支，导致 Math.seedrandom 没有被挂载，
 // 报错 "Math.seedrandom is not a constructor"。这里改为直接返回函数，作为普通 ES 模块导出。
 const seedrandom = /* @__PURE__ */ (function () {
     return (function (global, pool, math) {

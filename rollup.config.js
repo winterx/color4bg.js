@@ -18,6 +18,7 @@ export default {
 			file: `./build/js/${name}.min.js`,
 			format: "umd",
 			name: `Color4Bg`,
+			extend: true, // 同一页面引入多个背景时，合并到同一个全局对象，而不是互相覆盖
 			sourcemap: false
 		}
 	],
