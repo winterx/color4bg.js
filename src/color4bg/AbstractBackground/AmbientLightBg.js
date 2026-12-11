@@ -60,7 +60,7 @@ export class AmbientLightBg extends ColorBg {
             `,
 			fragment: /* glsl */ `
                 #ifdef GL_ES
-                precision mediump float;
+                precision highp float;
                 #endif
         
                 uniform float u_time;

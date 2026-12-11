@@ -23,8 +23,11 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 */
 
-function seed() {
-    ;(function (global, pool, math) {
+// 修改说明：原版通过 CommonJS / AMD / Math.seedrandom 三种方式导出。
+// 在 webpack 等打包环境下会进入前两个分支，导致 Math.seedrandom 没有被挂载，
+// 报错 "Math.seedrandom is not a constructor"。这里改为直接返回函数，作为普通 ES 模块导出。
+const seedrandom = /* @__PURE__ */ (function () {
+    return (function (global, pool, math) {
         //
         // The following constants are related to IEEE 754 limits.
         //
@@ -36,8 +39,7 @@ function seed() {
             startdenom = math.pow(width, chunks),
             significance = math.pow(2, digits),
             overflow = significance * 2,
-            mask = width - 1,
-            nodecrypto // node.js crypto module, initialized at the bottom.
+            mask = width - 1
     
         //
         // seedrandom()
@@ -219,14 +221,8 @@ function seed() {
         //
         function autoseed() {
             try {
-                var out
-                if (nodecrypto && (out = nodecrypto.randomBytes)) {
-                    // The use of 'out' to remember randomBytes makes tight minified code.
-                    out = out(width)
-                } else {
-                    out = new Uint8Array(width)
-                    ;(global.crypto || global.msCrypto).getRandomValues(out)
-                }
+                var out = new Uint8Array(width)
+                ;(global.crypto || global.msCrypto).getRandomValues(out)
                 return tostring(out)
             } catch (e) {
                 var browser = global.navigator,
@@ -252,33 +248,14 @@ function seed() {
         //
         mixkey(math.random(), pool)
     
-        //
-        // Nodejs and AMD support: export the implementation as a module using
-        // either convention.
-        //
-        if (typeof module == "object" && module.exports) {
-            module.exports = seedrandom
-            // When in node.js, try using crypto package for autoseeding.
-            try {
-                nodecrypto = require("crypto")
-            } catch (ex) {}
-        } else if (typeof define == "function" && define.amd) {
-            define(function () {
-                return seedrandom
-            })
-        } else {
-            // When included as a plain script, set up Math.seedrandom global.
-            math["seed" + rngname] = seedrandom
-        }
+        return seedrandom
     
         // End anonymous scope, and pass initial values.
     })(
-        // global: `self` in browsers (including strict mode and web workers),
-        // otherwise `this` in Node and other environments
-        typeof self !== "undefined" ? self : this,
+        typeof globalThis !== "undefined" ? globalThis : self,
         [], // pool: entropy pool starts empty
-        Math // math: package containing random, pow, and seedrandom
+        Math // math: package containing random, pow
     )
-}
+})()
 
-export default seed
+export default seedrandom

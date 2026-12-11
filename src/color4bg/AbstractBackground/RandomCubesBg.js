@@ -117,6 +117,10 @@ export class RandomCubesBg extends ColorBg {
 	}
 
 	_make() {
+		// 重置时清空上一次的方块，否则随机角度会和新方块错位
+		this.cubes = []
+		this.cubesRandom = []
+
 		// BACKGROUND
 		const planeGeometry = new Plane(this.gl, {
 			width: this.canvasW,

@@ -131,7 +131,6 @@ export class CurveGradientBg extends ColorBg {
 
 	_animate() {
 		this.rttProgram.uniforms.u_time.value = (this.frame * this.speed) / 100
-		console.log(1)
 	}
 
 	update(option, val) {
@@ -142,10 +141,6 @@ export class CurveGradientBg extends ColorBg {
 
 			case "speed":
 				this.speed = parseFloat(val)
-				break
-
-			case "density":
-				this.rttProgram.uniforms.u_density.value = parseFloat(val)
 				break
 
 			case "scale":

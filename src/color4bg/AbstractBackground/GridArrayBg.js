@@ -146,7 +146,8 @@ export class GridArrayBg extends ColorBg {
 				break
 
             case "size": 
-                this.rttProgram.uniforms.u_size.value =[ parseFloat(val), parseFloat(val) ]
+                this.update("u_w", val)
+                this.update("u_h", val)
                 break
 
 			case "u_w": 

@@ -137,8 +137,6 @@ export class ChaosWavesBg extends ColorBg {
 			case "speed":
 				let v = parseInt(val)
 				this.speed = (v * -480) / 19 + 9980 / 19
-                console.log(this.speed);
-                
 				break
 		}
 	}

@@ -18,8 +18,6 @@ export function CanvasAbstractShapes(w, h, palette) {
     this.canvas2d = document.createElement('CANVAS');
     this.canvas2d.width = this.W;
     this.canvas2d.height = this.H;
-    this.canvas2d.style.display = 'none';
-    document.body.appendChild(this.canvas2d);
 
     this.ctx = this.canvas2d.getContext('2d');
 }
@@ -229,7 +227,6 @@ Shape.prototype.drawHelpers = function (context, obj) {
     }
     if (obj.basePoints) {
         // 各个Base点
-        console.log(this);
         for (let i = 0; i < this.basePoints.length; i++) {
             ctx.save();
             ctx.fillStyle = '#000';

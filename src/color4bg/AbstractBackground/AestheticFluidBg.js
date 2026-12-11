@@ -10,8 +10,6 @@ export class AestheticFluidBg extends ColorBg {
 		this.options.radius_inner = params.radius_inner || 0.1
 		this.options.radius_outer = params.radius_outer || 0.3
 
-		console.log(this.options)
-
 		this.morphdata = {
 			1: {
 				anchorX: 240,
@@ -65,7 +63,7 @@ export class AestheticFluidBg extends ColorBg {
 			`,
 			fragment: /* glsl */ `
 				#ifdef GL_ES
-				precision mediump float;
+				precision highp float;
 				#endif
 
 				#define TWO_PI 6.28318530718

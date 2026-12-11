@@ -7,8 +7,9 @@ export class AbstractShapeBg extends ColorBg {
 		super(params, 6)
 		this.name = "abstract-shape"
 
-		this.options = this.params.options || {
-			noise: 0.05
+		this.options = {
+			noise: 0.05,
+			...this.params.options
 		}
 
 		this.canvasManager = new CanvasAbstractShapes(this.canvasW, this.canvasH, this.palette)
@@ -36,7 +37,7 @@ export class AbstractShapeBg extends ColorBg {
 		this._planeShader = new Program(this.gl, {
 			vertex: /* glsl */ `
                 #ifdef GL_ES
-                precision mediump float;
+                precision highp float;
                 #endif
 
                 attribute vec3 position;
@@ -64,7 +65,7 @@ export class AbstractShapeBg extends ColorBg {
             `,
 			fragment: /* glsl */ `
                 #ifdef GL_ES
-                precision mediump float;
+                precision highp float;
                 #endif
 
 				uniform sampler2D tMap;

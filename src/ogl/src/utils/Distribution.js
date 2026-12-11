@@ -1,6 +1,8 @@
+import seedrandom from './SeedRandom.js';
+
 export class Distribution {
     constructor(W, H, seed) {
-        this.rand = new Math.seedrandom(seed);
+        this.rand = seedrandom(seed);
         this.times = 4; // 递归 4 次
         this.order = 0; // 计数用来改变切割方向
         this.divides = []; // 总共有 15 次分割

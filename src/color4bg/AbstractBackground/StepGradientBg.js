@@ -5,6 +5,7 @@ import shader from "./shaders/StepGradient.js"
 export class StepGradientBg extends ColorBg {
 	constructor(params = {}) {
 		super(params, 6)
+		this.name = "step-gradient"
 
 		this.speed = 50
 
@@ -58,8 +59,6 @@ export class StepGradientBg extends ColorBg {
 			}
 		})
 
-		console.log(this.rttProgram.uniforms.u_x_num);
-		console.log(this.rttProgram.uniforms.u_y_num);
 
 		this.rttPlane = new Mesh(this.gl, { geometry: this.rttPlaneGeo, program: this.rttProgram })
 		this.isRenderTarget = true
@@ -142,7 +141,7 @@ export class StepGradientBg extends ColorBg {
 	update(option, val) {
 		switch (option) {
             case "size": 
-                this.rttProgram.uniforms.u_size.value = parseFloat(val)
+                this.rttProgram.uniforms.u_size.value = new Vec2(parseFloat(val), parseFloat(val))
                 break
 
 			case "spacing":

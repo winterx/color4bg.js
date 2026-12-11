@@ -6,7 +6,7 @@ import { BlobMorph } from "../../ogl/src/utils/BlobMorph.js"
 export class BigBlobBg extends ColorBg {
 	constructor(params = {}) {
 		super(params, 6)
-		this.name = "blur-dot"
+		this.name = "big-blob"
 
 		this.options = this.params.options || {}
 
@@ -64,7 +64,7 @@ export class BigBlobBg extends ColorBg {
 			`,
 			fragment: /* glsl */ `
 				#ifdef GL_ES
-				precision mediump float;
+				precision highp float;
 				#endif
 
 				#define TWO_PI 6.28318530718
@@ -223,8 +223,6 @@ export class BigBlobBg extends ColorBg {
 	}
 
 	_make() {
-		console.log('make');
-		
 		// BACKGROUND
 		const planeGeometry = new Plane(this.gl, {
 			width: this.canvasW,
