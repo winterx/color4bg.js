@@ -1,18 +1,7 @@
+import { blurDot, blendColor } from "../../glsl.js"
+
 export default /* glsl */ `
-	#ifdef GL_ES
-	precision highp float;
-	#endif
-
-	#define TWO_PI 6.28318530718
-
-	uniform float u_time;
-	uniform vec2 u_resolution;
 	uniform float u_ratio;
-
-	uniform vec3 u_color_0;
-	uniform vec3 u_color_1;
-	uniform vec3 u_color_2;
-	uniform vec3 u_color_3;
 
 	uniform float u_p0_s;
 	uniform float u_p1_s;
@@ -31,25 +20,10 @@ export default /* glsl */ `
 	uniform float u_p3x;
 	uniform float u_p3y;
 
+	${blurDot}
+	${blendColor}
 
-	vec4 blurDot ( vec3 color, vec2 st, vec2 pos, float inner, float outer ) {
-
-		float pct = distance( st, pos );
-
-		float alpha = 1. - smoothstep( inner, outer, pct );
-
-		return vec4( color.rgb, alpha );
-	}
-
-	vec3 blendColor ( vec3 color_0, vec3 color_1, float alpha ) {
-
-		vec3 color = color_0 * ( 1.05 - alpha ) + color_1 * alpha;
-
-		return color;
-
-	}
-
-	void main(){
+	void main() {
 
 		vec2 st = gl_FragCoord.xy / u_resolution;
 		st.x *= u_ratio;

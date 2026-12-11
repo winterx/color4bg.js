@@ -15,8 +15,6 @@ export const SwirlingCurvesBg = /* @__PURE__ */ defineGenerator({
 		scale: { min: 0.1, max: 50, step: 0.1, default: 8, uniform: "u_scale" },
 	},
 
-	uniforms: { u_expand: 6 },
-
 	seed({ rng }) {
 		rng() // 丢弃第一个随机数，否则已发布背景的画面会变
 		return { u_random: rng() }

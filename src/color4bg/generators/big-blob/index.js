@@ -2,7 +2,8 @@ import { Plane, Mesh } from "../../../ogl/src/index.js"
 import { Sphere } from "../../../ogl/src/extras/Sphere.js"
 import { defineGenerator } from "../../defineGenerator.js"
 import { BlobMorph } from "./BlobMorph.js"
-import { dyeFragment, backgroundFragment, blobVertex, blobFragment } from "./shaders.js"
+import { dyeFragment } from "../../glsl.js"
+import { backgroundFragment, blobVertex, blobFragment } from "./shaders.js"
 
 export const BigBlobBg = /* @__PURE__ */ defineGenerator({
 	id: "big-blob",

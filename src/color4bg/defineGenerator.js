@@ -1,5 +1,6 @@
 import { Plane, Program, Mesh, RenderTarget, Camera, Color } from "../ogl/src/index.js"
 import { ColorBg } from "./ColorBg.js"
+import { vertexPrelude, fragmentPrelude, feedbackPrelude, defaultVertex, grain } from "./glsl.js"
 
 /**
  * 定义一个背景生成器，返回可以直接 new 的类。
@@ -50,8 +51,11 @@ import { ColorBg } from "./ColorBg.js"
  *   gl scene width height frame rng seed palette options uniforms materials
  *   state     空对象，用来存放生成器自己的数据
  *
- * 所有 shader 都可以直接声明使用：
- *   vUv（varying） u_time u_resolution u_color_0…N、params 和 uniforms 里的值，以及各 pass 的 t_名称
+ * shader 里可以直接使用，不需要声明：
+ *   fragment：vUv u_time u_loop u_resolution u_color_0…N，各 pass 的 t_名称，以及带 feedback 的 pass 里的 t_prev 和 u_step
+ *   vertex：  position uv modelViewMatrix projectionMatrix vUv u_time u_loop
+ *   params 和 uniforms 里的值需要自己声明，如 uniform float u_scale;
+ *   噪声、调色、颗粒等公共函数见 glsl.js
  */
 export function defineGenerator(definition) {
 	const def = normalize(definition)
@@ -106,11 +110,15 @@ export function defineGenerator(definition) {
 			def.setup(this)
 		}
 
-		_createProgram({ vertex = defaultVertex, fragment }, resolution, own) {
+		_createProgram({ vertex = defaultVertex, fragment, feedback }, resolution, own) {
 			// 继承共用的 uniform。自己的 u_resolution 默认是绘制目标的尺寸，生成器可以在 uniforms 里覆盖
 			const uniforms = Object.assign(Object.create(this.uniforms), own)
 			if (!this.uniforms.u_resolution) uniforms.u_resolution = { value: resolution }
-			return new Program(this.gl, { vertex, fragment, uniforms })
+			return new Program(this.gl, {
+				vertex: vertexPrelude + vertex,
+				fragment: fragmentPrelude(def) + (feedback ? feedbackPrelude : "") + fragment,
+				uniforms,
+			})
 		}
 
 		_createPass(name, { fragment, vertex, size, feedback, steps = 1, float }) {
@@ -121,7 +129,7 @@ export function defineGenerator(definition) {
 			const targets = Array.from({ length: feedback ? 2 : 1 }, () => new RenderTarget(this.gl, { width, height, ...(float ? floatFormat(this.gl) : {}) }))
 			const prev = { value: targets[0].texture }
 			const step = { value: 0 }
-			const program = this._createProgram({ vertex, fragment }, [width, height], feedback ? { t_prev: prev, u_step: step } : {})
+			const program = this._createProgram({ vertex, fragment, feedback }, [width, height], feedback ? { t_prev: prev, u_step: step } : {})
 
 			const texture = (this.uniforms["t_" + name] = { value: targets[0].texture })
 			return { targets, prev, step, texture, feedback, steps, mesh: new Mesh(this.gl, { geometry: this._passPlane, program }) }
@@ -226,33 +234,14 @@ function normalize(definition) {
 	return def
 }
 
-const defaultVertex = /* glsl */ `
-	attribute vec3 position;
-	attribute vec2 uv;
-	uniform mat4 modelViewMatrix;
-	uniform mat4 projectionMatrix;
-	varying vec2 vUv;
-	void main() {
-		vUv = uv;
-		gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-	}
-`
-
 const grainFragment = (texture) => /* glsl */ `
-	precision highp float;
-	uniform sampler2D ${texture};
 	uniform float u_noise;
-	varying vec2 vUv;
 
-	float random(vec2 co) {
-		return fract(sin(dot(co.xy, vec2(12.9898, 78.233))) * 43758.5453);
-	}
+	${grain}
 
 	void main() {
 		vec4 color = texture2D(${texture}, vUv);
-		float noise = (random(vUv) - 0.5) * u_noise;
-		color.rgb = color.rgb + color.rgb * noise;
-		gl_FragColor = color;
+		gl_FragColor = vec4(grain(color.rgb, u_noise), color.a);
 	}
 `
 

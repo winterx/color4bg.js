@@ -1,23 +1,9 @@
 export default /* glsl */ `
-	#ifdef GL_ES
-	precision highp float;
-	#endif
-
-	uniform float u_time;
-	uniform vec2 u_resolution;
-
-	uniform vec3 u_color_0;
-	uniform vec3 u_color_1;
-	uniform vec3 u_color_2;
-	uniform vec3 u_color_3;
-
 	uniform float u_scale;
 	uniform float u_rand_1;
 	uniform float u_rand_2;
 
 	#define S(a,b,t) smoothstep(a,b,t)
-
-	varying vec2 vUv;
 
 	mat2 Rot(float a)
 	{
@@ -45,7 +31,6 @@ export default /* glsl */ `
 							dot( -1.0+2.0*hash( i + vec2(1.0,1.0) ), f - vec2(1.0,1.0) ), u.x), u.y);
 		return 0.5 + 0.5*n;
 	}
-
 
 	void main()
 	{

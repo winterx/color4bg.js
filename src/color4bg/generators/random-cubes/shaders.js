@@ -1,22 +1,13 @@
 export const backgroundFragment = /* glsl */ `
-	precision highp float;
-	uniform vec3 u_color_0;
-
 	void main() {
 		gl_FragColor = vec4(u_color_0, 1.0);
 	}
 `
 
 export const cubeVertex = /* glsl */ `
-	attribute vec3 position;
-	attribute vec2 uv;
-	uniform mat4 modelViewMatrix;
-	uniform mat4 projectionMatrix;
-
 	uniform float u_fog_start;
 	uniform float u_fog_end;
 
-	varying vec2 vUv;
 	varying float vFogFactor;
 
 	void main() {
@@ -31,14 +22,6 @@ export const cubeVertex = /* glsl */ `
 `
 
 export const cubeFragment = /* glsl */ `
-	precision highp float;
-
-	uniform vec3 u_color_0;
-	uniform vec3 u_color_1;
-	uniform vec3 u_color_2;
-	uniform vec3 u_color_3;
-
-	varying vec2 vUv;
 	varying float vFogFactor;
 
 	void main() {

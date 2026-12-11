@@ -13,10 +13,7 @@ export const ChaosWavesBg = /* @__PURE__ */ defineGenerator({
 		speed: { min: 1, max: 20, step: 1, default: 1 },
 	},
 
-	uniforms: ({ width, height }) => ({
-		u_resolution: [width * 2, height * 2],
-		u_expand: 6,
-	}),
+	uniforms: ({ width, height }) => ({ u_resolution: [width * 2, height * 2] }),
 
 	seed({ rng }) {
 		rng() // 丢弃第一个随机数，否则已发布背景的画面会变

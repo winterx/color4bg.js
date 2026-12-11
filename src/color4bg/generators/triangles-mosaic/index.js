@@ -15,7 +15,5 @@ export const TrianglesMosaicBg = /* @__PURE__ */ defineGenerator({
 		speed: { min: 1, max: 10, step: 1, default: 10 },
 	},
 
-	uniforms: { u_scale: 6 },
-
 	time: ({ frame, options }) => frame / ((4900 - 400 * options.speed) / 9),
 })

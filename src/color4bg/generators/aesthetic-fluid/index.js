@@ -1,7 +1,8 @@
 import { Plane } from "../../../ogl/src/index.js"
 import { defineGenerator } from "../../defineGenerator.js"
 import { MorphSurfaceConvex } from "./MorphSurfaceConvex.js"
-import { dyeFragment, outputFragment } from "./shaders.js"
+import { dyeFragment } from "../../glsl.js"
+import fragment from "./fragment.js"
 
 // 把平面上以 from 为中心的一片区域，拉到 to 的位置
 const morphs = [
@@ -18,7 +19,7 @@ export const AestheticFluidBg = /* @__PURE__ */ defineGenerator({
 	},
 
 	output: {
-		fragment: outputFragment,
+		fragment,
 
 		geometry({ gl, width, height }) {
 			const size = Math.max(width, height)

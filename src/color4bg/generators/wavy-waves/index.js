@@ -7,7 +7,5 @@ export const WavyWavesBg = /* @__PURE__ */ defineGenerator({
 
 	fragment,
 
-	uniforms: { u_expand: 6 },
-
 	seed: ({ rng }) => ({ u_scale: rng() * 10 + 5 }),
 })

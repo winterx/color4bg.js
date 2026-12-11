@@ -14,7 +14,5 @@ export const CurveGradientBg = /* @__PURE__ */ defineGenerator({
 		scale: { min: 0.01, max: 4, step: 0.01, default: 1, uniform: "u_scale" },
 	},
 
-	uniforms: { u_expand: 6 },
-
 	time: ({ frame, options }) => (frame * options.speed) / 100,
 })
