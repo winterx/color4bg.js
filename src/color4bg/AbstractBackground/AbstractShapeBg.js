@@ -12,7 +12,6 @@ export class AbstractShapeBg extends ColorBg {
 			...this.params.options
 		}
 
-		this.canvasManager = new CanvasAbstractShapes(this.canvasW, this.canvasH, this.palette)
 		this.texture = new Texture(this.gl)
 		this.img = new Image()
 
@@ -20,6 +19,10 @@ export class AbstractShapeBg extends ColorBg {
 	}
 
 	_resetSeed() {
+		// 在启动时创建，此时容器尺寸和颜色才是确定的
+		if (!this.canvasManager) {
+			this.canvasManager = new CanvasAbstractShapes(this.canvasW, this.canvasH, this.palette)
+		}
 		this.canvasManager.reset(this.rng)
 		this._loadCanvas()
 	}

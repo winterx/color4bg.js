@@ -5,6 +5,7 @@
 ### Fixed
 - `destroy()` now stops the animation loop, removes the resize listener and releases the WebGL context.
 - Fixed large black areas after enlarging the container at the same aspect ratio.
+- Backgrounds created in a container with no width or height (for example inside a hidden tab or dialog) now start once the container has a size, instead of staying black. A console warning explains what is happening (possibly #9, #14).
 - The canvas is no longer mis-sized when a parent element uses `transform: scale()` (#18).
 - Fixed `Math.seedrandom is not a constructor` in some bundlers (#17). The library no longer patches the global `Math` object.
 - `reset()` no longer leaks GPU buffers, and accepts `0` as a seed.

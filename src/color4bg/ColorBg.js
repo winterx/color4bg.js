@@ -9,6 +9,11 @@ const FRAME_DURATION = 1000 / 60
 // rAF 时间戳有抖动，允许的误差（毫秒）
 const FRAME_TOLERANCE = 2
 
+// 容器从无尺寸变为有尺寸后，等它稳定这么久（毫秒）再使用，避免取到展开动画中途的尺寸
+const SIZE_SETTLE_DELAY = 100
+
+const hasSize = (w, h) => w > 0 && h > 0
+
 // const stats = new Stats();
 // document.body.appendChild( stats.dom );
 
@@ -89,12 +94,20 @@ export class ColorBg {
 		// 始终生成新数组，不改动调用方传入的数组
 		this.palette = Array.from({ length: num }, (_, i) => source[i % source.length])
 
-		if (isUpdate) {
+		// 还没启动时只更新 palette，启动时会用到
+		if (isUpdate && !this._pendingStart) {
 			this._resetColors()
 		}
 	}
 
 	start() {
+		// 容器没有宽或高（未设置高度、display: none 等）时，按 0 尺寸生成的画面是空的，
+		// 所以等容器有了尺寸再启动
+		if (!hasSize(this.canvasW, this.canvasH)) {
+			this._deferStart()
+			return
+		}
+
 		this._size()
 		this._initRtt()
 		this._resetSeed()
@@ -104,17 +117,76 @@ export class ColorBg {
 		this._raf = requestAnimationFrame(this._update)
 	}
 
+	_deferStart() {
+		this._pendingStart = true
+
+		// 启动前各生成器的 uniform 还不存在，先记下 update 调用，启动后再执行
+		const updates = []
+		this.update = (option, val) => updates.push([option, val])
+		this._flushUpdates = () => {
+			delete this.update
+			updates.forEach(([option, val]) => this.update(option, val))
+		}
+
+		console.warn("[color4bg] The container has no width or height. The background will start once it has a size. Set a height on the container if it should be visible now.")
+
+		this._waitForSize()
+	}
+
+	// 容器没有尺寸时监听它，直到有尺寸
+	_waitForSize() {
+		if (this._sizeObserver || typeof ResizeObserver === "undefined") return
+
+		this._sizeObserver = new ResizeObserver(() => {
+			clearTimeout(this._sizeTimer)
+			const wh = this._getParentRect(this.parentDom)
+			if (hasSize(wh.w, wh.h)) {
+				this._sizeTimer = setTimeout(() => this.resize(), SIZE_SETTLE_DELAY)
+			}
+		})
+		this._sizeObserver.observe(this.parentDom)
+	}
+
+	_stopWaitingForSize() {
+		clearTimeout(this._sizeTimer)
+		if (this._sizeObserver) this._sizeObserver.disconnect()
+		this._sizeObserver = undefined
+	}
+
 	resize() {
 		if (this._destroyed) return
 
 		const wh = this._getParentRect(this.parentDom)
+
+		// 容器暂时没有尺寸（如被隐藏）时保留现有画面，等它恢复
+		if (!hasSize(wh.w, wh.h)) {
+			this._waitForSize()
+			return
+		}
+		this._stopWaitingForSize()
+
 		this.canvasW = wh.w
 		this.canvasH = wh.h
 		this.canvasRatio = this.canvasW / this.canvasH
 
 		this.renderer.setSize(this.canvasW, this.canvasH)
 
+		if (this._pendingStart) {
+			this._syncOriginSize()
+			this._updateCamera()
+			this._pendingStart = false
+			this.start()
+			this._flushUpdates()
+			return
+		}
+
 		this._updateCamera()
+	}
+
+	_syncOriginSize() {
+		this.originW = this.canvasW
+		this.originH = this.canvasH
+		this.originRatio = this.originW / this.originH
 	}
 
 	_updateCamera() {
@@ -138,12 +210,13 @@ export class ColorBg {
 		this.seed = seed ?? this.seed
 		this.rng = seedrandom(this.seed)
 
+		// 还没启动时只更新 seed，启动时会用到
+		if (this._pendingStart) return
+
 		this._delete()
 
 		// 场景会按当前画布尺寸重新生成，所以基准尺寸也要同步
-		this.originW = this.canvasW
-		this.originH = this.canvasH
-		this.originRatio = this.originW / this.originH
+		this._syncOriginSize()
 		this._size()
 		this._updateCamera()
 
@@ -213,6 +286,7 @@ export class ColorBg {
 
 		cancelAnimationFrame(this._raf)
 		window.removeEventListener("resize", this._onResize)
+		this._stopWaitingForSize()
 
 		this._delete()
 

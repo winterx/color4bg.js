@@ -35,7 +35,7 @@ export default {
 				comments: false // 移除所有注释
 			},
 			compress: {
-				drop_console: true, // 移除所有console.* 函数
+				pure_funcs: ["console.log"], // 只移除 console.log，保留 warn / error 供使用者排查问题
 				drop_debugger: true, // 移除debugger;
 				booleans: true, // 优化布尔表达式
 				conditionals: true, // 优化if语句
