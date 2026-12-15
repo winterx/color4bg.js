@@ -14,7 +14,7 @@ Please visit: [color4bg.com](https://www.color4bg.com)
 
 ## 🚀 Features
 - Customizable Colors: You can specify an array of up to 6 colors that will be used to generate the background pattern.
-- Dynamic Animation: The generated background can be set to loop, creating a mesmerizing, fluid animation.
+- Dynamic Animation: The generated background can be set to loop, creating a mesmerizing, fluid animation. Every animation repeats seamlessly every 628 frames (about 10 seconds at 60 fps), so recordings loop without a jump.
 - Consistent Patterns: By providing a seed value, you can ensure that the same pattern is generated every time, making it easy to integrate into your web design.
 - Easy Integration: Simply import the **Bg class and create an instance with your desired settings.
 
@@ -136,13 +136,52 @@ import {
 | `colors`      | `Array` | An array of up to 6 hexadecimal color values |
 | `seed`      | `Number` | A Pseudo-random numerical value used to generate a  consistent pattern. |
 | `loop`      | `Bool` | Determines whether the background should animated looply or not |
+| `options`   | `Object` | Initial values of the background's adjustable params, e.g. `{ scale: 0.2 }`. See [Manifest](#manifest) for the params of each background |
+
+### Methods
+
+| Method | Describe |
+| :-------- | :-------------------------------- |
+| `colors(colors)` | Change the colors |
+| `reset(seed)` | Regenerate the pattern with a new seed |
+| `update(name, value)` | Change an adjustable param, e.g. `update("scale", 0.2)` |
+| `destroy()` | Stop the animation, remove the canvas and release the WebGL context |
+
+### Manifest
+
+`color4bg/manifest` describes every background without loading any WebGL code. It is useful for building a background picker or a settings panel.
+
+```javascript
+import { generators, LOOP_FRAMES } from "color4bg/manifest"
+
+// generators: [{ id, className, colors, seed, loop, params: [{ name, label, min, max, step, default }] }]
+// LOOP_FRAMES: number of frames after which every animation repeats (628)
+```
+
+- `colors`: number of colors the background uses
+- `seed`: whether the seed changes the pattern
+- `loop`: whether the animation repeats seamlessly
+- `params`: adjustable params, usable in `options` and `update()`
 
 
 
 #### For more usage, see examples
 
 
+## 🛠 Development
 
+Each background lives in its own folder under `src/color4bg/generators/` and is written with `defineGenerator`.
+
+```bash
+npm run generate   # Update index.js, manifest.js and the React map after adding or renaming a background
+npm test           # Check every background in headless Chrome and write previews to test/previews
+npm run compare -- main   # Compare the output with another branch, commit or tag
+npm run build      # Build build/js and build/jsm
+```
+
+`npm test` and `npm run compare` need Chrome installed. Set `CHROME_PATH` if it is in an unusual location.
+
+To add a new background, see [docs/new-generator.md](./docs/new-generator.md).
 
 
 ## License
