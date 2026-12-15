@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-15
+
+### Changed
+
+- Requires `color4bg` 0.2.0, which makes every animation loop seamlessly and includes many fixes. See the [color4bg changelog](../../CHANGELOG.md).
+- The `style` to background class map is now generated from the color4bg source, so new backgrounds are picked up automatically.
+
 ## [0.1.2] - 2024-12-06
 
 ### Fixed

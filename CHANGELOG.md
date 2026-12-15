@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0] - 2026-12-15
+
+This release also includes the fixes planned for 0.1.2, which was never published.
 
 ### Added
 - `color4bg/manifest` lists every background with its class name, number of colors and adjustable params, without loading any WebGL code.
@@ -13,10 +15,6 @@
 ### Fixed
 - `ChaosWavesBg` and `SwirlingCurvesBg` now render the same image for a seed whether it is set when creating the background or through `reset()`.
 - `AbstractShapeBg` no longer shows black edges in small containers.
-
-## [0.1.2] - Unreleased
-
-### Fixed
 - `destroy()` now stops the animation loop, removes the resize listener and releases the WebGL context.
 - Fixed large black areas after enlarging the container at the same aspect ratio.
 - Backgrounds created in a container with no width or height (for example inside a hidden tab or dialog) now start once the container has a size, instead of staying black. A console warning explains what is happening (possibly #9, #14).
