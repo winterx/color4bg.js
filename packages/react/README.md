@@ -125,6 +125,7 @@ The `style` prop accepts one of the following background types:
 - `blur-gradient` - Blurred gradient effects
 - `chaos-waves` - Chaotic wave patterns
 - `curve-gradient` - Curved gradient patterns
+- `gilded-agate` - Flowing mineral layers with metallic veins
 - `grid-array` - Grid array patterns
 - `random-cubes` - Random cube patterns
 - `step-gradient` - Step gradient effects

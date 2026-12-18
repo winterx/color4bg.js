@@ -91,6 +91,19 @@ export const generators = [
 		]
 	},
 	{
+		"id": "gilded-agate",
+		"className": "GildedAgateBg",
+		"colors": 6,
+		"seed": true,
+		"loop": true,
+		"params": [
+			{ "name": "scale", "label": "Scale", "min": 0.5, "max": 3, "step": 0.05, "default": 1 },
+			{ "name": "flow", "label": "Flow", "min": 0, "max": 2, "step": 0.05, "default": 1 },
+			{ "name": "foil", "label": "Foil", "min": 0, "max": 2, "step": 0.05, "default": 1 },
+			{ "name": "grain", "label": "Grain", "min": 0, "max": 1, "step": 0.01, "default": 0.45 }
+		]
+	},
+	{
 		"id": "grid-array",
 		"className": "GridArrayBg",
 		"colors": 6,

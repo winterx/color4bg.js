@@ -5,6 +5,7 @@ import { BlurDotBg } from "../build/jsm/BlurDotBg.module.js"
 import { BlurGradientBg } from "../build/jsm/BlurGradientBg.module.js"
 import { ChaosWavesBg } from "../build/jsm/ChaosWavesBg.module.js"
 import { CurveGradientBg } from "../build/jsm/CurveGradientBg.module.js"
+import { GildedAgateBg } from "../build/jsm/GildedAgateBg.module.js"
 import { AmbientLightBg } from "../build/jsm/AmbientLightBg.module.js"
 import { RandomCubesBg } from "../build/jsm/RandomCubesBg.module.js"
 import { TrianglesMosaicBg } from "../build/jsm/TrianglesMosaicBg.module.js"
@@ -14,6 +15,7 @@ import { SwirlingCurvesBg } from "../build/jsm/SwirlingCurvesBg.module.js"
 import { StepGradientBg } from "../src/color4bg/generators/step-gradient/index.js"
 
 const Colors = {
+	agate: ["#E72570", "#FFE3C4", "#008467", "#009ED4", "#321057", "#F6AC36"],
 	pastel: ["#D1ADFF", "#98D69B", "#FAE390", "#FFACD8", "#7DD5FF", "#D1ADFF"], // pastel
 	pastelglossy: ["#FE8BFC", "#BD9FFB", "#8EDBFD", "#C4F5EF", "#E7F9FE", "#E9FFE0"], // glossy pastel
 	vivid: ["#F00911", "#F3AA00", "#F6EE0B", "#39E90D", "#195ED2", "#F00911"], // vivid
@@ -62,6 +64,11 @@ const Bgs = [
 		name: "curve-gradient",
 		class: CurveGradientBg,
 		palette: "pastelglossy"
+	},
+	{
+		name: "gilded-agate",
+		class: GildedAgateBg,
+		palette: "agate"
 	},
 	{
 		name: "grid-array",
@@ -231,6 +238,15 @@ const Options = {
 			value: 1
 		},
 	],
+	"gilded-agate": Object.entries(GildedAgateBg.definition.params).map(([name, param]) => ({
+		type: "range",
+		name,
+		display: name,
+		min: param.min,
+		max: param.max,
+		step: param.step,
+		value: param.default
+	})),
 	"grid-array": [
 		{
 			type: "range",

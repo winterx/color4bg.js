@@ -118,6 +118,7 @@ import {
   BlurGradientBg,
   ChaosWavesBg,
   CurveGradientBg,
+  GildedAgateBg,
   GridArrayBg,
   RandomCubesBg,
   StepGradientBg,
@@ -126,6 +127,22 @@ import {
   WavyWavesBg,
   ColorBg  // Base class
 } from "color4bg"
+```
+
+### Gilded agate
+
+The first five colors tint the mineral layers. The sixth sets the foil color. Set `foil` to zero to remove the metallic veins.
+
+```javascript
+import { GildedAgateBg } from "color4bg"
+
+const agate = new GildedAgateBg({
+    dom: "box",
+    colors: ["#E72570", "#FFE3C4", "#008467", "#009ED4", "#321057", "#F6AC36"],
+    seed: 1000,
+    loop: true,
+    options: { scale: 1, flow: 1, foil: 1, grain: 0.45 }
+})
 ```
 
 ### Configuration Options
