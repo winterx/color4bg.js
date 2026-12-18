@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 109">
+  <title>Color4bg.JS</title>
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#7500ff"/>
+      <stop offset=".5" stop-color="#008cff"/>
+      <stop offset="1" stop-color="#00edf9"/>
+    </linearGradient>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#1aff00"/>
+      <stop offset=".34" stop-color="#91f500"/>
+      <stop offset=".74" stop-color="#d4ed00"/>
+      <stop offset="1" stop-color="#ffe346"/>
+    </linearGradient>
+    <linearGradient id="orange" x2="0" y2="1">
+      <stop stop-color="#ff0500"/>
+      <stop offset=".5" stop-color="#ff7900"/>
+      <stop offset="1" stop-color="#ffcf41"/>
+    </linearGradient>
+    <path id="o" fill-rule="evenodd" d="M22 0C9 0 0 9 0 23s9 23 22 23 22-9 22-23S35 0 22 0Zm0 10c6 0 10 5 10 13s-4 13-10 13S12 31 12 23s4-13 10-13Z"/>
+  </defs>
+  <path fill="url(#blue)" d="M8 0h43v109H8q-8 0-8-8V8q0-8 8-8Z"/>
+  <path fill="url(#green)" d="M50 0h52v109H50z"/>
+  <path fill="url(#orange)" d="M101 0h42q8 0 8 8v93q0 8-8 8h-42Z"/>
+  <g fill="#001544" fill-rule="evenodd">
+    <path d="M243 46h-13c-1-7-6-11-14-11-10 0-16 8-16 20s6 21 16 21c8 0 13-4 14-11h13c-2 14-12 22-27 22-18 0-29-12-29-32 0-19 11-31 29-31 15 0 26 8 27 22Z"/>
+    <use href="#o" x="248" y="41"/>
+    <path d="M299 25h12v61h-12z"/>
+    <use href="#o" x="318" y="41"/>
+    <path d="M369 42h12v8c2-6 7-9 14-8v11c-8-1-14 2-14 11v22h-12Z"/>
+    <path d="M399 63l26-38h16v38h8v10h-8v13h-12V73h-30Zm13 0h17V37Z"/>
+    <path d="M456 25h12v23c3-5 7-7 13-7 11 0 19 9 19 23s-8 23-19 23c-6 0-11-3-14-8v7h-11Zm22 26c-6 0-10 5-10 13s4 13 10 13 10-5 10-13-4-13-10-13Z"/>
+    <path d="M549 42v41c0 14-8 21-22 21-12 0-20-5-21-14h12c1 3 4 5 9 5 7 0 10-4 10-10v-6c-3 4-7 7-13 7-11 0-19-9-19-22 0-14 8-23 19-23 6 0 11 3 14 8v-7Zm-22 9c-6 0-10 5-10 13s4 13 10 13 10-5 10-13-4-13-10-13Z"/>
+    <circle cx="566" cy="77.5" r="8.5" opacity=".7"/>
+    <path opacity=".6" d="M608 27h12v41c0 13-7 21-20 21s-20-7-20-20v-3h12v3c0 7 3 10 8 10s8-4 8-11Zm19 42h12c1 7 6 10 14 10 7 0 11-3 11-8 0-4-3-6-10-8l-9-2c-11-3-16-8-16-17 0-11 9-18 23-18s23 7 23 19h-12c-1-6-5-9-11-9-7 0-11 3-11 7s3 6 10 8l9 2c11 3 16 8 16 17 0 12-9 19-24 19s-24-7-25-20Z"/>
+  </g>
+</svg>

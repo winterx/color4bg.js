@@ -1,105 +1,91 @@
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<script src="https://cdn.tailwindcss.com"></script>
-		<title>Demo color4bg.js</title>
-		<style>
-			html,
-			body {
-				width: 100%;
-				height: 100%;
-			}
-
-			#bg_list::-webkit-scrollbar {
-				width: 5px;
-			}
-			#bg_list::-webkit-scrollbar-track {
-				margin: 20px;
-			}
-			#bg_list::-webkit-scrollbar-thumb {
-				background-color: #e5e7eb;
-				border-radius: 4px;
-			}
-
-			.colors-list-box {
-				display: none;
-				transform-origin: 100% 0;
-				transform: scale(0);
-				opacity: 0;
-			}
-			.colors-list-box.show {
-				transform: scale(1);
-				opacity: 1;
-			}
-
-			.options-list-box {
-				display: none;
-				transform-origin: 100% 0;
-				transform: scale(0);
-				opacity: 0;
-			}
-			.options-list-box.show {
-				transform: scale(1);
-				opacity: 1;
-			}
-		</style>
-	</head>
-
-	<body>
-		<div class="flex h-screen">
-			<div class="px-6 w-64 h-screen">
-				<div id="bg_list" class="p-6 w-full h-full overflow-y-auto overflow-x-hidden rounded-2xl"></div>
-			</div>
-
-			<div class="p-6 flex-1 h-full bg-white">
-				<div id="box" class="flex items-center justify-center w-full h-full bg-gray-100 rounded-2xl overflow-hidden">
-					<h1 class="z-50 text-6xl font-bold text-white">Color4Bg</h1>
-
-					<!-- colors modify -->
-					<div class="z-50 absolute top-4 right-4" id="box_colors">
-						<div class="absolute p-4 right-0 text-4xl rounded-full bg-gray-100/20 cursor-pointer hover:bg-gray-100/30 transition" id="btn_show_colors">🎨</div>
-						<div class="colors-list-box relative p-4 top-0 right-0 bg-gray-100 rounded-2xl transition">
-							<ul id="colors_list"></ul>
-						</div>
-					</div>
-
-					<!-- options -->
-					<div class="z-40 absolute top-4 right-32" id="box_options">
-						<div class="absolute p-4 right-0 text-4xl rounded-full bg-gray-100/20 cursor-pointer hover:bg-gray-100/30 transition" id="btn_show_options">🎛</div>
-						<div class="options-list-box relative p-4 top-0 right-0 bg-gray-100 rounded-2xl transition">
-							<ul id="options_list"></ul>
-						</div>
-					</div>
-
-					<!-- options -->
-					<div class="z-40 absolute top-4 left-20" id="box_options">
-						<div class="absolute p-4 right-0 text-4xl rounded-full bg-gray-100/20 cursor-pointer hover:bg-gray-100/30 transition" id="btn_resetSeed">🎲</div>
-					</div>
-				</div>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Playground · Color4Bg</title>
+	<link rel="stylesheet" href="./demo.css" />
+	<script type="module" src="./main.js"></script>
+</head>
+<body>
+	<header>
+		<div class="brand">
+			<img src="./assets/color4bg.svg" width="168" height="27" alt="Color4bg.JS" />
+			<span>Playground</span>
+		</div>
+		<div class="actions">
+			<button id="share" aria-label="Copy link" title="Copy link">
+				<svg viewBox="0 0 24 24"><path d="m10 14 4-4m-1 6-3 3a4.95 4.95 0 0 1-7-7l3-3m5-1 3-3a4.95 4.95 0 0 1 7 7l-3 3"/></svg>
+				<span>Copy link</span>
+			</button>
+			<button id="code" aria-label="View code" title="View code">
+				<svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>
+				<span>Code</span>
+			</button>
+			<button id="export" class="primary" aria-label="Download PNG" title="Download PNG">
+				<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>
+				<span>Download PNG</span>
+			</button>
+		</div>
+	</header>
+	<nav aria-label="Backgrounds">
+		<h2>Backgrounds <span id="count"></span></h2>
+		<div id="gallery"></div>
+	</nav>
+	<main>
+		<div class="row">
+			<h1 id="title"></h1>
+			<span id="mode"></span>
+			<span id="fps"></span>
+		</div>
+		<div id="stage">
+			<div id="box"></div>
+			<p id="error" role="alert" hidden></p>
+		</div>
+		<div class="row toolbar">
+			<button id="play" aria-label="Pause" title="Pause">
+				<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path id="symbol"/></svg>
+			</button>
+			<span id="dimensions"></span>
+			<div id="ratios" role="group" aria-label="Preview aspect ratio">
+				<button data-ratio="fit">Fit</button>
+				<button data-ratio="16:9" title="Landscape">16:9</button>
+				<button data-ratio="1:1" title="Square">1:1</button>
+				<button data-ratio="9:16" title="Portrait">9:16</button>
 			</div>
 		</div>
-
-		<script type="module">
-			import { Colors, Options, Bgs } from "./data.js"
-			import { UI, getBgTypeFromUrl } from "./ui.js"
-			// import { CurveGradientBg } from "../build/jsm/CurveGradientBg.module.js"
-			import { CurveGradientBg } from "../src/color4bg/generators/curve-gradient/index.js"
-
-			const palette = Colors["pastelglossy"]
-
-			let colorbg = getBgTypeFromUrl(Bgs)
-
-			if (!colorbg) {
-				colorbg = new CurveGradientBg({
-					dom: "box", // DOM that you want to add color background
-					colors: ["#FE8BFC", "#BD9FFB", "#8EDBFD", "#C4F5EF", "#E7F9FE", "#E9FFE0"], // 6 Hex colors
-					seed: 1000, // Random seed
-					loop: true, // Whether the background would be loop animated,
-				})
-			}
-
-			const ui = new UI(Colors, Bgs, Options, colorbg, palette)
-		</script>
-	</body>
+	</main>
+	<aside aria-label="Controls">
+		<div class="row">
+			<h2>Controls</h2>
+			<button id="reset" title="Reset settings">
+				<svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg> Reset
+			</button>
+		</div>
+		<section>
+			<label for="palette">Palette</label>
+			<select id="palette"></select>
+			<div id="swatches"></div>
+		</section>
+		<section id="seed-panel">
+			<label for="seed">Seed</label>
+			<div class="row">
+				<input type="number" id="seed" step="1" />
+				<button id="random" title="Random seed" aria-label="Random seed">
+					<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01"/></svg>
+				</button>
+			</div>
+		</section>
+		<section id="params"></section>
+	</aside>
+	<dialog aria-labelledby="dialog-title">
+		<form method="dialog" class="row">
+			<h2 id="dialog-title">JavaScript</h2>
+			<button aria-label="Close">×</button>
+		</form>
+		<pre><code id="snippet"></code></pre>
+		<button id="copy" class="primary">Copy code</button>
+	</dialog>
+	<div role="status" id="notice" hidden></div>
+</body>
 </html>

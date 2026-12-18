@@ -102,7 +102,8 @@ function App() {
 
 
 ## All Background(Bg) Types
-![All bg](https://github.com/user-attachments/assets/68dd9cc9-3182-49ee-b8d5-cd6301902b6e)
+
+![Color4bg.JS background gallery with generator names and color palettes](./docs/backgrounds.webp)
 
 ### Available Background Classes
 
@@ -121,7 +122,7 @@ import {
   GildedAgateBg,
   GridArrayBg,
   RandomCubesBg,
-  StepGradientBg,
+  StepGradientBg,  // Draft, excluded from the gallery and manifest
   SwirlingCurvesBg,
   TrianglesMosaicBg,
   WavyWavesBg,

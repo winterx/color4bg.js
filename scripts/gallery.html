@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Color4bg.JS gallery</title>
+<script type="module">
+	import * as library from "../index.js"
+	import { generators } from "../manifest.js"
+	import { defaultColors } from "../examples/palettes.js"
+	import { title } from "../examples/ui.js"
+	import { create, createBox, messages, remove, shotAt } from "../test/stage.js"
+
+	// 只覆盖展示需要的配色、帧和参数。新增背景会自动使用示例页的默认配色。
+	const presets = {
+		"aesthetic-fluid": { colors: ["#552CE7", "#FC4888", "#FF8F54", "#FFE399", "#D536DC", "#5435EE"] },
+		"ambient-light": { frame: 133, colors: ["#11163D", "#5AFFD5", "#0F42F0", "#9B4DF2", "#01C9B7", "#1950FF"], options: { "edge blur": 1, "pattern scale": 0.95, darkness: 0.1, brightness: 0.48 } },
+		"big-blob": { colors: ["#32145C", "#E94099", "#FF662F", "#FF9AC4", "#FFCC82", "#7768FF"] },
+		"blur-dot": { colors: ["#FF906E", "#FD4771", "#FBC667", "#FEF7CB"] },
+		"blur-gradient": { colors: ["#0D4BDA", "#39D7AF", "#BFFCA2", "#749BFF"] },
+		"chaos-waves": { colors: ["#4F1CBA", "#F9528B", "#FF8F33", "#FBC963", "#FD7289", "#8E36C5"] },
+		"curve-gradient": { colors: ["#DEA4EC", "#6F72FF", "#C3B7FD", "#98F5F6", "#DFF0FF", "#FDBBE4"] },
+		"grid-array": { colors: ["#091835", "#00A5FF", "#60FAFF", "#4351FF", "#9E6BFF", "#0084FF"], options: { borderwidth: 0.07, rotateCanvas: 18 } },
+		"random-cubes": { frame: 83, colors: ["#E3DEFF", "#FD9CDB", "#8A65EC", "#53BEFE"] },
+		"swirling-curves": { colors: ["#130E52", "#887DFF", "#90F2FF", "#FFEDBD", "#FF9683", "#EB599A"], options: { density: 600 } },
+		"triangles-mosaic": { seed: 8, colors: ["#0B5656", "#19A48F", "#61DFAE", "#B4E995", "#EFE978", "#D4FBCF"] },
+		"wavy-waves": { colors: ["#FF545C", "#FF8957", "#FFDF84", "#FFE4C4", "#F53D7B", "#FD8F82"] }
+	}
+
+	async function draw(ctx, info, x, y, width, height) {
+		const { frame = 0, colors = defaultColors(info), options, seed = 1000 } = presets[info.id] ?? {}
+		const bg = await create(library[info.className], { colors, options, seed }, createBox(width, height))
+		try {
+			shotAt(bg, frame)
+			if (messages.length || bg.gl.getError()) throw new Error(info.id + " " + messages.join("\n"))
+			ctx.save()
+			ctx.beginPath()
+			ctx.roundRect(x, y, width, height, 20)
+			ctx.clip()
+			ctx.drawImage(bg.gl.canvas, x, y, width, height)
+			ctx.restore()
+		} finally {
+			remove(bg)
+		}
+
+		ctx.font = "600 30px system-ui"
+		ctx.fillStyle = "#101B38"
+		ctx.fillText(title(info), x, y + height + 45, width - colors.length * 19 - 30)
+		colors.forEach((color, i) => {
+			ctx.beginPath()
+			ctx.arc(x + width - 13 - (colors.length - i - 1) * 19, y + height + 34, 13, 0, Math.PI * 2)
+			ctx.fillStyle = color
+			ctx.fill()
+			ctx.lineWidth = 3
+			ctx.strokeStyle = "#fff"
+			ctx.stroke()
+		})
+	}
+
+	async function gallery() {
+		const canvas = document.createElement("canvas")
+		const ctx = canvas.getContext("2d")
+		const featured = ["gilded-agate", "swirling-curves"]
+		const items = [...generators].sort((a, b) => Number(featured.includes(b.id)) - Number(featured.includes(a.id)))
+		const margin = 40
+		const gap = 32
+		const caption = 96
+		const rows = []
+		// 余数分配给首行，避免最后一行留白。
+		while (items.length) {
+			const count = items.length % 4 || 4
+			rows.push({ entries: items.splice(0, count), height: count <= 2 ? 470 : 270 })
+		}
+		canvas.width = 2016
+		canvas.height = margin + rows.reduce((sum, row) => sum + row.height + caption, 0)
+		ctx.fillStyle = "#fff"
+		ctx.fillRect(0, 0, canvas.width, canvas.height)
+		let y = margin
+		for (const { entries, height } of rows) {
+			const width = (canvas.width - 2 * margin - (entries.length - 1) * gap) / entries.length
+			for (const [i, info] of entries.entries()) {
+				await draw(ctx, info, margin + i * (width + gap), y, width, height)
+			}
+			y += height + caption
+		}
+		return canvas.toDataURL("image/webp", 0.88)
+	}
+
+	const send = data => fetch("/done", { method: "POST", body: JSON.stringify(data) })
+	try {
+		await send({ result: await gallery() })
+	} catch (error) {
+		await send({ error: error.stack })
+	}
+</script>

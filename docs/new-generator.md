@@ -4,6 +4,7 @@
 2. 写 `index.js` 和 `fragment.js`（见下）
 3. 运行 `npm run generate`，更新入口、清单和 React 映射
 4. 运行 `npm test -- soft-silk`，通过后看 `test/previews/soft-silk.png`
+5. 运行 `node scripts/gallery.js`，更新 README 使用的 `docs/backgrounds.webp`。总览图只收录清单中的生成器，展示配色和参数可在 `scripts/gallery.html` 中调整。
 
 需要本机装有 Chrome。装在特殊位置时用 `CHROME_PATH` 指定。
 

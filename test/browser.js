@@ -1,4 +1,4 @@
-// 启动一个本地服务器和无界面 Chrome，打开 test/page.html，等它把结果发回来
+// 启动一个本地服务器和无界面 Chrome，打开指定页面，等它把结果发回来
 import fs from "node:fs"
 import http from "node:http"
 import os from "node:os"
@@ -20,10 +20,11 @@ const CHROME_PATHS = [
 
 /**
  * roots       { 网址前缀: 本地文件夹 }
+ * page        相对于 /repo/ 的页面路径
  * query       传给页面的参数
  * onProgress  页面每完成一步时调用
  */
-export async function runInBrowser({ roots, query = {}, onProgress = () => {} }) {
+export async function runInBrowser({ roots, page = "test/page.html", query = {}, onProgress = () => {} }) {
 	const chromePath = CHROME_PATHS.find((file) => file && fs.existsSync(file))
 	if (!chromePath) throw new Error("Chrome not found. Set CHROME_PATH to its location.")
 
@@ -58,7 +59,7 @@ export async function runInBrowser({ roots, query = {}, onProgress = () => {} })
 			})
 
 			server.listen(0, "127.0.0.1", () => {
-				const url = `http://127.0.0.1:${server.address().port}/repo/test/page.html?${new URLSearchParams(query)}`
+				const url = `http://127.0.0.1:${server.address().port}/repo/${page}?${new URLSearchParams(query)}`
 				chrome = spawn(chromePath, ["--headless=new", `--user-data-dir=${profile}`, "--no-first-run", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--window-size=1400,900", url], { stdio: "ignore" })
 				chrome.on("error", reject)
 				chrome.on("exit", () => reject(new Error("Chrome closed before the tests finished")))
